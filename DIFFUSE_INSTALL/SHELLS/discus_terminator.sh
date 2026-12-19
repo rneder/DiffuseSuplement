@@ -22,6 +22,7 @@ if [[ "$PGXSRV_ACT" == "pgxwin_server" ]]; then
   echo
 else
    pgxwin_server &
+  sleep 2
 fi
 cd /mnt/c/Users
 #xterm -fa "DejaVu Sans Mono" -fs 12 -rightbar -sb -pob -title "DISCUS_SUITE"  -e discus_suite_run_ubuntu.sh
