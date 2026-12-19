@@ -41,4 +41,5 @@ do_install ' imagemagick '
 do_install ' qpdfview '
 do_install ' jmol '
 do_install ' libfftw3-dev '
+do_install ' python3-dev '
 #

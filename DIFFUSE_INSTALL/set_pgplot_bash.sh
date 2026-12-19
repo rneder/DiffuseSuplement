@@ -114,14 +114,14 @@ else
   mv bashrc ~/${MY_SHELL_RC}
 fi
 # MACOS uses .bash_profile
-if [[ "$OPERATING" == "DISCUS_MAC" ]]; then
+if [[ "$OPERATING" == "DISCUS_MACOS" ]]; then
   if fgrep  "source" $HOME/.bash_profile | fgrep -q "profile.local"; then
     echo "$HOME/.bash_profile already contains a line source ..profile.local"
   else
     echo "source $HOME/.profile.local" >> $HOME/.bash_profile
   fi
-else
-  echo "source $HOME/.profile.local" >> $HOME/.bash_profile
+#else
+#  echo "source $HOME/.profile.local" >> $HOME/.bash_profile
 fi
 #rm -rf ./src
 source $HOME/.profile.local

@@ -29,6 +29,7 @@ DISCUS_STARTED="native"
 DISCUS_INSTALLER="FETCH"
 DISCUS_PREPARE="LIBRARIES"
 PGPLOT_COMPILE="COMPILE"
+DISCUS_DEBUG="OFF"
 export GITHUB_SITE="github.com"
 for var in "$@"
 do
@@ -73,6 +74,8 @@ do
     elif [[ "${PGPLOT_ARG}" == "current" ]]; then
       PGPLOT_COMPILE="CURRENT"
     fi
+  elif [[ "${current}" == "debug" ]]; then
+    DISCUS_DEBUG="ON"
   fi
 done
 #
@@ -174,6 +177,12 @@ fi
 if [[ "${DISCUS_DO_COMPILE}" == "COMPILE" ]]; then
   if [[ ! "${DISCUS_TAR_SOURCE}" == "CURRENT" ]]; then
     rm -rf DIFFUSE_INSTALL/develop
+  fi
+  if [[ "${DISCUS_TAR_SOURCE}" == "GITHUB" ]]; then
+    echo
+  elif [[ "${DISCUS_TAR_SOURCE}" == "CURRENT" ]]; then
+    echo
+  else
     cp ${DISCUS_TAR_SOURCE} DIFFUSE_INSTALL
   fi
 fi

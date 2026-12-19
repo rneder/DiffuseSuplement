@@ -25,6 +25,7 @@ DISCUS_DO_COMPILE="PRE"
 DISCUS_STARTED="native"
 DISCUS_INSTALLER="FETCH"
 DISCUS_PREPARE="LIBRARIES"
+DISCUS_DEBUG="OFF"
 export GITHUB_SITE="github.com"
 for var in "$@"
 do
@@ -62,13 +63,18 @@ do
     elif [[ "${PREP_ARG}" == "none" ]]; then
       DISCUS_PREPARE="NONE"
     fi
+  elif [[ "${current}" == "debug" ]]; then
+    DISCUS_DEBUG="ON"
   fi
 done
 #
 #if [[ "$DISCUS_STARTED" == "powershell" ]]; then
 #  echo "POWERSHELL"
 
-  ping -c 1 -q 8.8.8.8 > /dev/null
+# Test connection to internetbeacon.msedge.net == 13.107.4.52
+  ( curl --silent --max-time 5 -k -L --max-redirs 32 \
+    -w "\n%{time_total}\t%{http_code}\t%{num_connects}\t" \
+     https://13.107.4.52                      ; echo $? ) | tail -n 1
 
   if [ $? -ne 0 ]; then
     echo 
@@ -79,10 +85,16 @@ done
     exit 1
   else
     echo ""
-    ping -c 1 -q $GITHUB_SITE > /dev/null
+#   Test connection to github.com
+    ( curl --silent --max-time 5 -k -L --max-redirs 32 \
+       -w "\n%{time_total}\t%{http_code}\t%{num_connects}\t" \
+       https://github.com                       ; echo $? ) | tail -n 1
     if [ $? -ne 0 ]; then
       export GITHUB_SITE=140.82.121.4
-      ping -c 1 -q $GITHUB_SITE > /dev/null
+#     Test connection to 140.82.121.4=github.com
+      ( curl --silent --max-time 5 -k -L --max-redirs 32 \
+         -w "\n%{time_total}\t%{http_code}\t%{num_connects}\t" \
+         https://140.82.121.4                        ; echo $? ) | tail -n 1
       if [ $? -ne 0 ]; then
         echo 
         echo " Ubuntu has access to the internet"
@@ -132,6 +144,7 @@ export DISCUS_CODE_URL='https://'$GITHUB_SITE'/tproffen/DiffuseCode/archive/'${D
 export DISCUS_SUPP_RAW="https://"$GITHUB_SITE"/rneder/DiffuseSuplement/releases/latest"
 export DISCUS_SUPPLEMENT=$(curl -k --silent --location $DISCUS_SUPP_RAW | grep "Release " | grep -m 1 -Poe 'v\.[0-9]*\.[0-9]*\.[0-9]*')
 export DISCUS_INSTALL_URL='https://'$GITHUB_SITE'/rneder/DiffuseSuplement/releases/download/'${DISCUS_SUPPLEMENT}'/DIFFUSE_INSTALL.tar.gz'
+export DISCUS_INSTALL_JMOL='https://'$GITHUB_SITE'/rneder/DiffuseSuplement/releases/download/'${DISCUS_SUPPLEMENT}'/FIX_JMOL.tar.gz'
 #export PGPLOT_CODE_URL='https://'$GITHUB_SITE'/rneder/DiffuseSuplement/releases/download/'${DISCUS_SUPPLEMENT}'/DIFFUSE_CODE_PGPLOT_CMAKE.tar.gz'
 export PGPLOT_CODE_URL='https://'$GITHUB_SITE'/rneder/DiffuseSuplement/releases/download/'${DISCUS_SUPPLEMENT}'/DIFFUSE_CODE_pgplot.tar.gz'
 #
@@ -165,6 +178,12 @@ fi
 if [[ "${DISCUS_DO_COMPILE}" == "COMPILE" ]]; then
   if [[ ! "${DISCUS_TAR_SOURCE}" == "CURRENT" ]]; then
     rm -rf DIFFUSE_INSTALL/develop
+  fi
+  if [[ "${DISCUS_TAR_SOURCE}" == "GITHUB" ]]; then
+    echo
+  elif [[ "${DISCUS_TAR_SOURCE}" == "CURRENT" ]]; then
+    echo
+  else
     cp ${DISCUS_TAR_SOURCE} DIFFUSE_INSTALL
   fi
 fi

@@ -23,7 +23,7 @@ if [[ -e ${DIFFUSE_PRE}.tar.gz && ! ${DISCUS_DO_COMPILE} == "COMPILE" ]]; then
     sudo mkdir -p ${DISCUS_BIN_PREFIX}/bin
     sudo cp -r bin/discus_suite    ${DISCUS_BIN_PREFIX}/bin/
     if [[ "${OPERATING}" == "DISCUS_WSL_LINUX" ]]; then
-      sudo cp -r bin/discus_suite_noparallel     ${DISCUS_BIN_PREFIX}/bin/
+#     sudo cp -r bin/discus_suite_noparallel     ${DISCUS_BIN_PREFIX}/bin/
       sudo cp -r bin/discus_suite_run_ubuntu.sh  ${DISCUS_BIN_PREFIX}/bin/
       sudo cp -r bin/discus_suite_ubuntu.sh      ${DISCUS_BIN_PREFIX}/bin/
       sudo cp -r bin/terminal_wrapper.sh         ${DISCUS_BIN_PREFIX}/bin/

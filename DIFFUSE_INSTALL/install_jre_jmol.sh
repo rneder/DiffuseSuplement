@@ -32,36 +32,45 @@ else
   while true; do
     read -p " Install OpenJava yes/no ?" yn
   case $yn in
-    [Yy]* ) JMOL_INST=1; export JMOL_INST; break;;
-    [Nn]* ) JMOL_INST=0; export JMOL_INST; break;;
+    [Yy]* ) JRE_INST=1; export JRE_INST; break;;
+    [Nn]* ) JRE_INST=0; export JRE_INST; break;;
   esac
   done
 fi
-if [[ $JMOL_INST == 1 ]]; then
-  export JDK_SITE="https://"$GITHUB_SITE"/AdoptOpenJDK/openjdk11-binaries/releases/latest"
-  export JDK_VERSION=$(curl -k --silent --location $JDK_SITE | grep "Release" | grep -m 1 -oe '11.[0-9].[0-9].[0-9]+[0-9]')
-#  echo " JDK VERS $JDK_VERSION" 
-  export JDK_BASE="$(cut -d'+' -f1 <<<"$JDK_VERSION")"
-  export JDK_EXTE="$(cut -d'+' -f2 <<<"$JDK_VERSION")"
-#  echo " JDK BASE $JDK_BASE"
-#  echo " JDK EXTE $JDK_EXTE"
-  export JDK_URL='https://'$GITHUB_SITE'/AdoptOpenJDK/openjdk11-binaries/releases/tag/jdk-'${JDK_BASE}'%2B'${JDK_EXTE}/'OpenJDK11U-jdk_x64_mac_hotspot_'${JDK_BASE}'_'${JDK_EXTE}'.pkg'
-#  echo " JDK URL  $JDK_URL "
-  curl -k -o OpenJDK.pkg -fsSL ${JDK_URL}
+if [[ $JRE_INST == 1 ]]; then
   echo
-  sudo installer -package ./OpenJava.pkg -target /
+  echo In your browser, please visit "www.oracle.com/java/technologies/download/#jdk25-mac"
+  echo Please ensure that version 25 is the latest.
+  echo at "Java SE development Kit 25.0.1 downloads" choose macOS and download the
+  echo the installer package for your chip set:
+  echo " APPLE M chips  :" ARM64 DMG installer
+  echo " Intel chips    :" x64 DMG installer
+  echo
+  echo Within the Downloads folder, double click on the crorrespnding "dmg" file to open 
+  echo the installer. Double click the "JDK 25.0.1.pkg" icon to install.
+  echo Please follow the default settings.
+  echo
+  echo Once you are done with the installation hit Enter/Retrun in this terminal to proceed
+  echo
+  read jrewait
+#  export JDK_SITE="https://"$GITHUB_SITE"/AdoptOpenJDK/openjdk11-binaries/releases/latest"
+#  export JDK_VERSION=$(curl -k --silent --location $JDK_SITE | grep "Release" | grep -m 1 -oe '11.[0-9].[0-9].[0-9]+[0-9]')
+#   echo " JDK VERS $JDK_VERSION" 
+#  export JDK_BASE="$(cut -d'+' -f1 <<<"$JDK_VERSION")"
+#  export JDK_EXTE="$(cut -d'+' -f2 <<<"$JDK_VERSION")"
+#   echo " JDK BASE $JDK_BASE"
+#   echo " JDK EXTE $JDK_EXTE"
+#  export JDK_URL='https://'$GITHUB_SITE'/AdoptOpenJDK/openjdk11-binaries/releases/tag/jdk-'${JDK_BASE}'%2B'${JDK_EXTE}/'OpenJDK11U-jdk_x64_mac_hotspot_'${JDK_BASE}'_'${JDK_EXTE}'.pkg'
+#   echo " JDK URL  $JDK_URL "
+#  curl -k -o OpenJDK.pkg -fsSL ${JDK_URL}
+#  echo
+#  pwd
+#  sudo installer -package ./OpenJava.pkg -target /
   export JRE_DONE=1
 fi
 #
+#
 if [[ $JRE_DONE == 1 ]]; then
-  if [ ! -e JmolLatest.zip ]; then
-    curl -k --location -o JmolLatest.zip -fSL https://sourceforge.net/projects/jmol/files/latest/download
-  fi
-  unzip -oq JmolLatest.zip
-  export VERSION=$(ls | grep "jmol-")
-  rm -rf $HOME/Downloads/$VERSION
-  cp -r $VERSION $HOME/Downloads
-  rm -rf $VERSION
-  source ./jmol_prepare.sh $VERSION
+  source do_jmol.sh
 fi
 #

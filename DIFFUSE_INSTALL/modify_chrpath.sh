@@ -13,9 +13,9 @@ if [[ "${OPERATING}" == "DISCUS_LINUX" || "${OPERATING}" == "DISCUS_WSL" ]]; the
 #echo
 #echo $DISCUS_LIB_PATH
 #echo
-  if [[ "$OPERATING" == "DISCUS_WSL_LINUX" ]]; then
-    chrpath bin/discus_suite_noparallel --replace ${DISCUS_LIB_PATH} > /dev/null
-  fi
+# if [[ "$OPERATING" == "DISCUS_WSL_LINUX" ]]; then
+#   chrpath bin/discus_suite_noparallel --replace ${DISCUS_LIB_PATH} > /dev/null
+# fi
   chrpath bin/discus_suite            --replace ${DISCUS_LIB_PATH} > /dev/null
 #
 elif [[ "${OPERATING}" == "DISCUS_MACOS" ]]; then

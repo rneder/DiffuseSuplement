@@ -3,6 +3,7 @@
 # Installation for native MACOSX
 #
 source ./install_finufft.sh
+#source ./install_h5fortran.sh
 source ./set_pgplot_bash.sh
 source ./get_diffuse_mac.sh
 if [[ -e ${DIFFUSE_PRE}.tar.gz && ! ${DISCUS_DO_COMPILE} == "COMPILE" ]]; then
@@ -31,6 +32,7 @@ else
 #
   source set_source.sh 
 # source  ./compile_pgplot_cmake.sh
+#  source ./install_h5fortran.sh
   source  ./compile_pgplot.sh
   source do_discus_complete.sh
 #

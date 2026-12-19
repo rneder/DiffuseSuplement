@@ -16,26 +16,27 @@ JMOL_SOURCE=$1
  
 mkdir -p $HOME/JMOL
 if [ "$#" -eq 1 ]; then
-  cp -r  $HOME/Downloads/$JMOL_SOURCE $HOME/JMOL
-  chmod ugo+x $HOME/JMOL/$VERSION/jmol.sh
-  ln -sf $HOME/JMOL/$JMOL_SOURCE/jmol.sh $HOME/bin/jmol
+  cp -r  $HOME/Downloads/${JMOL_SOURCE} $HOME/JMOL
+  chmod ugo+x $HOME/JMOL/${JMOL_SOURCE}/jmol.sh
+  sed -i -e "s/\/usr\/bin\/expr/\/bin\/expr/g" "${HOME}/JMOL/${JMOL_SOURCE}/jmol.sh"
+  ln -sf $HOME/JMOL/${JMOL_SOURCE}/jmol.sh $HOME/bin/jmol
   chmod ugo+x $HOME/bin/jmol
 
 #  sudo cp $HOME/JMOL/$JMOL_SOURCE/jmol /usr/local/bin
 
   rm -f profile_jmol.sh
   echo export "JAVA_HOME=\$(/usr/libexec/java_home)" >> profile_jmol.sh
-  echo 'JMOL_HOME=$HOME/JMOL/'$JMOL_SOURCE >> profile_jmol.sh
+  echo 'JMOL_HOME=$HOME/JMOL/'${JMOL_SOURCE} >> profile_jmol.sh
   echo 'export JMOL_HOME' >> profile_jmol.sh 
   echo 'alias jmol=$JMOL_HOME/jmol.sh' >> profile_jmol.sh
 
-  if [ -e $HOME/${MY_SHELL_RC} ]; then
+  if [ -f $HOME/${MY_SHELL_RC} ]; then
      PROFILE_FILE=$HOME/${MY_SHELL_RC}
-  elif [ -e $HOME/.bash_profile ]; then
+  elif [ -f $HOME/.bash_profile ]; then
      PROFILE_FILE=$HOME/.bash_profile
-  elif [ -e $HOME/.bash_login ]; then
+  elif [ -f $HOME/.bash_login ]; then
      PROFILE_FILE=$HOME/.bash_login
-  elif [ -e $HOME/.profile ]; then
+  elif [ -f $HOME/.profile ]; then
      PROFILE_FILE=$HOME/.profile
   else
      PROFILE_FILE=$HOME/${MY_SHELL_RC}
@@ -47,10 +48,9 @@ if [ "$#" -eq 1 ]; then
      cat template_source >> $PROFILE_FILE
   fi
 
-  if [ -e $HOME/.profile.local ]; then
+  if [ -f $HOME/.profile.local ]; then
      cat profile_jmol.sh >> $HOME/.profile.local
   else
      cp profile_jmol.sh $HOME/.profile.local
   fi
 fi
-

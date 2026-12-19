@@ -4,6 +4,7 @@
 #              or  WINDOWS_WSL  UBUNTU 
 #
 source ./install_finufft.sh
+#source ./install_h5fortran.sh
 source ./set_pgplot_bash.sh
 source ./get_diffuse_linux.sh
 if [[ -e ${DIFFUSE_PRE}.tar.gz && ! ${DISCUS_DO_COMPILE} == "COMPILE" ]]; then
@@ -24,7 +25,7 @@ if [[ -e ${DIFFUSE_PRE}.tar.gz && ! ${DISCUS_DO_COMPILE} == "COMPILE" ]]; then
     sudo mkdir -p ${DISCUS_BIN_PREFIX}/bin
     sudo cp -r bin/discus_suite    ${DISCUS_BIN_PREFIX}/bin/
     if [[ "${OPERATING}" == "DISCUS_WSL_LINUX" ]]; then
-      sudo cp -r bin/discus_suite_noparallel     ${DISCUS_BIN_PREFIX}/bin/
+#     sudo cp -r bin/discus_suite_noparallel     ${DISCUS_BIN_PREFIX}/bin/
       sudo cp -r bin/discus_suite_run_ubuntu.sh  ${DISCUS_BIN_PREFIX}/bin/
       sudo cp -r bin/discus_suite_ubuntu.sh      ${DISCUS_BIN_PREFIX}/bin/
       sudo cp -r bin/terminal_wrapper.sh         ${DISCUS_BIN_PREFIX}/bin/
@@ -39,6 +40,7 @@ else
 #   Precompiled file does not exist, do full installation, pass down argument 1
 #
   source set_source.sh 
+#  source ./install_h5fortran.sh
   source  ./compile_pgplot.sh
 # source  ./compile_pgplot_cmake.sh
   source do_discus_complete.sh

@@ -168,6 +168,7 @@ if [[ "$OPERATING" == "DISCUS_LINUX" ]]; then                # Native Linux  ###
   else                                          # Unknown Linux; try to compile
 #
     source ./install_finufft.sh
+#   source ./install_h5fortran.sh
     source  ./set_pgplot_bash.sh
     source set_source.sh
     source  ./compile_pgplot.sh
@@ -179,6 +180,8 @@ if [[ "$OPERATING" == "DISCUS_LINUX" ]]; then                # Native Linux  ###
 #
 elif [[ "$OPERATING" == "DISCUS_WSL_LINUX" ]]; then          # WINDOWS WSL ######
 #
+  mkdir -p $HOME/Documents
+#
   if [[ "$OPERATING_NAME" == "Ubuntu" ]]; then  # Ubuntu ; use script for installation
 #
     source ./install_linux.sh
@@ -186,6 +189,7 @@ elif [[ "$OPERATING" == "DISCUS_WSL_LINUX" ]]; then          # WINDOWS WSL #####
   else                                          # Unknown Linux; try to compile
 #
     source ./install_finufft.sh
+#   source ./install_h5fortran.sh
     source  ./set_pgplot_bash.sh
     source set_source.sh
     source  ./compile_pgplot.sh
@@ -244,6 +248,16 @@ fi
 cd $DISCUS_INST_DIR
 if [[ $OPERATING == "DISCUS_WSL_LINUX" ]]; then
 #
+###################################################################################################
+#
+# Issue cmd.exe fails to run
+# Source: 
+# https://serverfault.com/questions/1141533/wsl2-stopped-running-windows-tools-seemingly-all-of-a-sudden-cannot-execute-bi
+#sudo sh -c 'echo :WSLInterop:M::MZ::/init:PF > /usr/lib/binfmt.d/WSLInterop.conf'
+#sudo systemctl restart systemd-binfmt
+#
+###################################################################################################
+#
   cd /mnt/c/Users
   export WSL_USER_PROFILE=$(cmd.exe /c echo %userprofile% | sed -nr 's///p')
   export WSL_USER_NAME=${WSL_USER_PROFILE##*\\}
@@ -262,6 +276,12 @@ if [[ $OPERATING == "DISCUS_WSL_LINUX" ]]; then
   export WSL_VER=$(cat discus_wsl_ver.txt | sed -nr 's///p')
 #
   cd $DISCUS_INST_DIR
+#
+  echo "Downloading JMOL fix, may take a minute.. .."
+  curl -k -o FIX_JMOL.tar.gz -fsSL ${DISCUS_INSTALL_JMOL}
+  tar -zxf FIX_JMOL.tar.gz
+  sudo mkdir -p /usr/share/jmol
+  sudo cp fixjmol/Jmol*.jar /usr/share/jmol/
 #
   sudo cp SHELLS/discus_start_pgxwin.sh /usr/local/bin
   sudo chmod ugo+x /usr/local/bin/discus_start_pgxwin.sh
@@ -316,8 +336,12 @@ if [[ $OPERATING == "DISCUS_WSL_LINUX" ]]; then
     sudo cp -r DiscusWSL "${WSL_DIR}"
   fi
   cd SHELLS
+  echo "[BinPrefix]" >> ./.DISCUS.CONFIG
+  echo "$DISCUS_BIN_PREFIX" >> ./.DISCUS.CONFIG
   cp -r ./.DISCUS $HOME
   cp discus_auto.mac $HOME/.DISCUS
+  mkdir -p $HOME/.local/share/diffuse_scattering
+  cp nexus_structure.py $HOME/.local/share/diffuse_scattering
 #
 #    Place Icons and startup batch file
   cd "$WSL_DIR"

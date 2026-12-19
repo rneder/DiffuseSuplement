@@ -17,7 +17,7 @@ if [[ "$OPERATING" == "DISCUS_LINUX" ]]; then                # Native Linux
   cp  ${DISCUS_BIN_PREFIX}/bin/discus_suite               ${DIFFUSE_PRE}/bin  > /dev/null || :
 elif [[ "$OPERATING" == "DISCUS_WSL_LINUX" ]]; then          # WINDOWS WSL
   cp  ${DISCUS_BIN_PREFIX}/bin/discus_suite               ${DIFFUSE_PRE}/bin  > /dev/null || :
-  cp  ${DISCUS_BIN_PREFIX}/bin/discus_suite_noparallel    ${DIFFUSE_PRE}/bin  > /dev/null || :
+# cp  ${DISCUS_BIN_PREFIX}/bin/discus_suite_noparallel    ${DIFFUSE_PRE}/bin  > /dev/null || :
   cp  ${DISCUS_BIN_PREFIX}/bin/discus_suite_run_ubuntu.sh ${DIFFUSE_PRE}/bin  > /dev/null || :
   cp  ${DISCUS_BIN_PREFIX}/bin/discus_suite_ubuntu.sh     ${DIFFUSE_PRE}/bin  > /dev/null || :
   cp  ${DISCUS_BIN_PREFIX}/bin/terminal_wrapper.sh        ${DIFFUSE_PRE}/bin  > /dev/null || :
